@@ -302,6 +302,11 @@
   (add-to-list 'linked-themes '(tokyonight-storm . user-tokyonight-storm))
   )
 
+(use-package kaolin-themes
+  :ensure t
+  :config
+  (add-to-list 'linked-themes '(kaolin-eclipse . user-kaolin-eclipse)))
+
 ;; Actually enable a theme now that they're all installed
 (elpaca-process-queues) ; ensure they're all actually installed
 (load-theme 'modus-operandi-tinted t)
