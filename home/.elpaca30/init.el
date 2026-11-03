@@ -192,6 +192,7 @@
                     :default-height 140)
           (codelia  :default-family "Codelia Ligatures")
           (belinsky :default-family "Belinsky Text"
+                    :default-height 150 ;; line height rounding is bad at 160
                     :default-weight regular)
           (pragmata :default-family "PragmataPro VF Liga"
                     :default-weight light)
@@ -215,6 +216,8 @@
           (monolisa :default-family "MonoLisaCode"
                     :default-weight light
                     :default-height 150)
+          (victor   :default-family "Victor Mono"
+                    :default-weight light)
           (t
            :default-height 160
            :default-weight light)))
@@ -525,6 +528,15 @@
   org-mode
   gfm-mode)
 
+;; This is nice with fonts where I've picked out a good match, but not otherwise
+;; (use-package mixed-pitch
+;;   :ensure t
+;;   :config
+;;   (add-to-list 'mixed-pitch-fixed-pitch-faces 'markdown-pre-face)
+;;   :hook
+;;   org-mode
+;;   gfm-mode)
+
 ;; Best git interface
 (use-package transient :ensure t)
 (use-package magit :ensure t)
@@ -574,11 +586,11 @@
   :init
   (setq ruby-method-call-indent nil)
   (setq ruby-align-to-stmt-keywords '(def if))
-  (setq ruby-align-chained-calls t)
   :config
   (if (treesit-language-available-p 'ruby)
-      (add-to-list 'major-mode-remap-alist '(ruby-mode . ruby-ts-mode))))
-(use-package ruby-ts-mode :ensure nil)
+      (add-to-list 'major-mode-remap-alist '(ruby-mode . ruby-ts-mode)))
+  )
+;; (use-package ruby-ts-mode :ensure nil)
 
 
 (use-package treesit-fold
