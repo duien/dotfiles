@@ -215,9 +215,13 @@
           (charon   :default-family "Iosevka Charon Mono")
           (monolisa :default-family "MonoLisaCode"
                     :default-weight light
-                    :default-height 150)
+                    :default-height 150
+                    :variable-pitch-family "MonoLisaText")
           (victor   :default-family "Victor Mono"
-                    :default-weight light)
+                    :default-weight light
+                    :default-height 140)
+          (operator :default-family "Operator Mono SSm"
+                    :default-weight extralight) ;; weight recognition is funky
           (t
            :default-height 160
            :default-weight light)))
@@ -300,14 +304,15 @@
 (use-package tokyonight-themes
   :vc (:url "https://github.com/xuchengpeng/tokyonight-themes")
   :ensure t
-  :config
+  :init
   ;; (load-theme 'tokyonight-moon :no-confirm)
   (add-to-list 'linked-themes '(tokyonight-storm . user-tokyonight-storm))
   )
 
 (use-package kaolin-themes
   :ensure t
-  :config
+  :init
+  (setq kaolin-themes-italic-comments t)
   (add-to-list 'linked-themes '(kaolin-eclipse . user-kaolin-eclipse)))
 
 ;; Actually enable a theme now that they're all installed
@@ -529,11 +534,11 @@
   gfm-mode)
 
 ;; This is nice with fonts where I've picked out a good match, but not otherwise
-;; (use-package mixed-pitch
-;;   :ensure t
-;;   :config
-;;   (add-to-list 'mixed-pitch-fixed-pitch-faces 'markdown-pre-face)
-;;   :hook
+(use-package mixed-pitch
+  :ensure t
+  :config
+  (add-to-list 'mixed-pitch-fixed-pitch-faces 'markdown-pre-face))
+  ;; :hook
 ;;   org-mode
 ;;   gfm-mode)
 

@@ -5,10 +5,12 @@
  'user-kaolin-eclipse
  '(font-lock-string-face ((t :slant italic :foreground "#6bd9db")))
  '(font-lock-type-face ((t :foreground "#e361c3")))
- '(font-lock-comment-face ((t :slant italic)))
  '(font-lock-regexp-face ((t :foreground "#738FD7")))
 
  ;; TODO more visible current mode line
+
+ ;; TODO Org/todo theming
+ '(eh/org-keyword-todo ((t :background "#35BF88" :foreground "#2B1D2B" :weight bold)))
  )
 
 ;; (let ((string-color (face-attribute font-lock-string-face :foreground))
