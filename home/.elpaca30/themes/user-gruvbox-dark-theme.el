@@ -10,6 +10,8 @@
  '(tab-bar-tab ((t :background "#282828")))
  '(tab-bar-tab-inactive ((t :background "#504945" :foreground "#bdae93")))
 
+ '(line-number ((t :background "#32302f"))) ;; dark0_soft
+
  '(font-lock-variable-name-face ((t :foreground "#8ec07c")))
  '(font-lock-constant-face ((t :foreground "#86a598")))
 

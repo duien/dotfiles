@@ -5,8 +5,9 @@
   (custom-theme-set-faces
    'user-ef-reverie
    '(mode-line ((t :box nil)))
+   '(mode-line-active ((t :box nil)))
    '(mode-line-inactive ((t :box nil)))
-   '(font-lock-string-face ((t :inherit 'italic)))
+   '(mood-line-unimportant ((t :weight unspecified)))
 
    '(org-headline-todo ((t :inherit nil :weight reset)))
    '(org-headline-done ((t :inherit font-lock-comment-face :foreground unspecified :weight reset)))
