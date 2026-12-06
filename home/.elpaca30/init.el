@@ -247,21 +247,27 @@
         modus-themes-bold-constructs t
         modus-themes-mixed-fonts t)
   (setq modus-themes-common-palette-overrides
-        '((comment fg-dim)
+        '(
+          ;; (comment fg-dim)
           (border-mode-line-active unspecified)
           (border-mode-line-inactive unspecified)
           ))
+  ;; TODO Move `comment fg-dim' out of general (it affects non-modus prot themes)
+
   (setq modus-operandi-tinted-palette-overrides
-        '((string green)
+        '((comment fg-dim)
+          (string green)
           (type green-faint)
           (bg-mode-line-active bg-blue-intense)))
   (setq modus-operandi-palette-overrides
-      `((bg-mode-line-active bg-blue-intense)
-        (fg-mode-line-active fg-main)
-        (string green)
-        (comment fg-dim)))
+        '((comment fg-dim)
+          (bg-mode-line-active bg-blue-intense)
+          (fg-mode-line-active fg-main)
+          (string green)
+          (comment fg-dim)))
   (setq modus-vivendi-tinted-palette-overrides
-        '((string cyan)))
+        '((comment fg-dim)
+          (string cyan)))
   (setq modus-themes-to-toggle '(modus-operandi-tinted modus-vivendi-tinted))
   :config
   (modus-themes-include-derivatives-mode t))
@@ -269,15 +275,22 @@
 (use-package ef-themes
   :ensure t
   :init
+  (setq ef-themes-common-palette-overrides
+        '((comment fg-dim)))
   (setq ef-dream-palette-overrides
         '((string green-faint)
           (type red-faint)))
   (setq ef-reverie-palette-overrides
         '((string green-faint)
           (type red-faint)))
+  ;; Each theme can only really have one linked, so we have to
+  ;; copy user-ef into user-ef-whatever (but the generic is still
+  ;; useful for ones I've tweaked less)
   (add-to-list 'linked-themes '(ef-dream . user-ef))
-  (add-to-list 'linked-themes '(ef-reverie . user-ef))
-  (add-to-list 'linked-themes '(ef-reverie . user-ef-reverie)))
+  (add-to-list 'linked-themes '(ef-reverie . user-ef-reverie))
+  (add-to-list 'linked-themes '(ef-light . user-ef-light)))
+
+(use-package standard-themes :ensure t)
 
 (use-package isohedron-theme
   :ensure (:host github :repo "duien/isohedron-theme")
