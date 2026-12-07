@@ -558,7 +558,9 @@
 
 ;; Best git interface
 (use-package transient :ensure t)
-(use-package magit :ensure t)
+(use-package magit :ensure t
+  :init
+  (setq magit-blame-echo-style 'headings))
 
 ;; Show git status in the fringe
 (use-package diff-hl
@@ -604,7 +606,8 @@
   :ensure nil
   :init
   (setq ruby-method-call-indent nil)
-  (setq ruby-align-to-stmt-keywords '(def if))
+  ;; (setq ruby-align-to-stmt-keywords '(def if))
+  (setq ruby-align-to-stmt-keywords t)
   :config
   (if (treesit-language-available-p 'ruby)
       (add-to-list 'major-mode-remap-alist '(ruby-mode . ruby-ts-mode)))

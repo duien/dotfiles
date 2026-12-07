@@ -33,6 +33,7 @@
                         "vendor_id": 48875
                     },
                     "ignore": false,
+                    "ignore_vendor_events": true,
                     "manipulate_caps_lock_led": false
                 },
                 {
