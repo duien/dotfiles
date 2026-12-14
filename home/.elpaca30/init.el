@@ -210,7 +210,8 @@
                     :default-weight light)
           (cascadia :default-family "Cascadia Code")
           (maple    :default-family "Maple Mono"
-                    :default-weight thin)
+                    :default-weight thin
+                    :default-height 150)
           (intel    :default-family "Intel One Mono")
           (charon   :default-family "Iosevka Charon Mono")
           (monolisa :default-family "MonoLisaCode"
@@ -248,11 +249,13 @@
         modus-themes-mixed-fonts t)
   (setq modus-themes-common-palette-overrides
         '(
-          ;; (comment fg-dim)
+          (comment fg-dim)
           (border-mode-line-active unspecified)
           (border-mode-line-inactive unspecified)
           ))
-  ;; TODO Move `comment fg-dim' out of general (it affects non-modus prot themes)
+  ;; TODO Move `comment fg-dim' out of general (it affects non-modus prot
+  ;; themes). This is tricky because the "common" overrides for all the
+  ;; modus-derived themes actually use the same variable
 
   (setq modus-operandi-tinted-palette-overrides
         '((comment fg-dim)
@@ -275,14 +278,18 @@
 (use-package ef-themes
   :ensure t
   :init
-  (setq ef-themes-common-palette-overrides
-        '((comment fg-dim)))
+  ;; TODO this is actually the same variable as
+  ;; modus-themes-common-palette-overrides
+  ;; (setq ef-themes-common-palette-overrides
+  ;;       '((comment fg-dim)))
   (setq ef-dream-palette-overrides
         '((string green-faint)
           (type red-faint)))
   (setq ef-reverie-palette-overrides
         '((string green-faint)
           (type red-faint)))
+  (setq ef-light-palette-overrides
+        '(()))
   ;; Each theme can only really have one linked, so we have to
   ;; copy user-ef into user-ef-whatever (but the generic is still
   ;; useful for ones I've tweaked less)

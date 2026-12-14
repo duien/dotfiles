@@ -24,7 +24,7 @@ end
 git branch --merged $main_branch | grep -v -e "\*" -e "$main_branch" | xargs -n 1 git branch -d
 
 # delete branches corresponding to recently merged PRs
-set -l merged_branches (gh pr list --state merged --json 'headRefName' --limit 50 -S 'sort:updated-desc' | jq '.[] | .headRefName' --raw-output)
+set -l merged_branches (gh pr list --state merged --json 'headRefName' --limit 100 -S 'sort:updated-desc' | jq '.[] | .headRefName' --raw-output)
 if test -n "$merged_branches"
   git branch --format '%(refname:lstrip=2)' --list $merged_branches | xargs git branch -D
 end
