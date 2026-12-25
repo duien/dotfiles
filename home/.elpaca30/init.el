@@ -315,11 +315,16 @@
   :init
   (add-to-list 'linked-themes '(doric-beach . user-doric)))
 
-(use-package gruvbox-theme
-  :ensure t
-  :init
-  (setq gruvbox-bold-constructs t)
-  (add-to-list 'linked-themes '(gruvbox-dark-medium . user-gruvbox-dark)))
+;; (use-package gruvbox-theme
+;;   :ensure t
+;;   :init
+;;   (setq gruvbox-bold-constructs t)
+;;   (add-to-list 'linked-themes '(gruvbox-dark-medium . user-gruvbox-dark))
+;;   (add-to-list 'linked-themes '(gruvbox-light-medium . user-gruvbox-light)))
+
+(use-package gruvbox
+  :vc (:url "https://codeberg.org/coopi/emacs-gruvbox")
+  :ensure t) ;; https://codeberg.org/coopi/emacs-gruvbox
 
 (use-package tokyonight-themes
   :vc (:url "https://github.com/xuchengpeng/tokyonight-themes")
