@@ -324,7 +324,9 @@
 
 (use-package gruvbox
   :vc (:url "https://codeberg.org/coopi/emacs-gruvbox")
-  :ensure t) ;; https://codeberg.org/coopi/emacs-gruvbox
+  :ensure t
+  :init
+  (add-to-list 'linked-themes '(gruvbox-dark-medium . user-gruvbox-dark)))
 
 (use-package tokyonight-themes
   :vc (:url "https://github.com/xuchengpeng/tokyonight-themes")
