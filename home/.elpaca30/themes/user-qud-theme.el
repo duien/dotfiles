@@ -1,7 +1,12 @@
 (deftheme user-qud
   "Customizations for my custom theme")
 (custom-theme-set-faces
-   'user-qud
+ 'user-qud
+
+ ;; the upstream fix doesn't actually fix, because `reset' seems to not work
+ ;; correctly in org faces sometimes
+ '(org-ellipsis ((t :slant normal)))
+
    ;; faces for incomplete items
    '(eh/org-keyword-todo     ((t :background "#009403" :inherit org-todo)))
    '(eh/org-keyword-idea     ((t :background "#b154cf" :inherit org-todo)))

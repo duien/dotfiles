@@ -54,3 +54,5 @@
  '(eh/org-keyword-meh ((t :inherit org-done :foreground "#7c6f64")))
  '(eh/org-keyword-rode ((t :inherit org-done :foreground "#a89984")))
  )
+
+(provide-theme 'user-gruvbox-dark)

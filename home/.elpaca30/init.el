@@ -635,7 +635,7 @@
 ;; skipping elixir because I know ts situation changed
 
 (use-package org
-  :ensure nil
+  :ensure t ;; use up-to-date org not bundled
   :after (fontaine)
   :demand t
   :init

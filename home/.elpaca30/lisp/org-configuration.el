@@ -317,7 +317,9 @@
                        ('md-io     " ⤶")
                        ('sf        " ⏎")
                        ('charon    " ⋯")
-                       ('maple     " ↲")   ;; ↲
+                       ('maple     " ↩") ;; arrows change shape drastically with slant
+                       ;; ↩ ;; leftward arrow with hook
+                       ;; ↲ ;; downward arrow with tip leftward
                        (_          " ↓")))
   ;; ↵ ⏎ ¶ ⌄ ▶ § ⋱ ◁ ◀ ∷ ⋯ ≡
   ;; ⤵ ⬎ [+] ▼ ↯
